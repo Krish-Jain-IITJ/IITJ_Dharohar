@@ -49,3 +49,9 @@ def post_message(channel, sender_name, text):
     })
     if res.get("result") != "success":
         raise RuntimeError(res.get("msg", "Zulip error"))
+
+def upload(file_obj):
+    res = client().upload_file(file_obj)
+    if res.get("result") != "success":
+        raise RuntimeError(res.get("msg", "Zulip upload error"))
+    return res.get("url") or res.get("uri")
