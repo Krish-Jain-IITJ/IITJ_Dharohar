@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     "rest_framework",
     "clubs",
     "chat",
+    "tickets",
 ]
 
 MIDDLEWARE = [
@@ -134,3 +135,5 @@ REST_FRAMEWORK = {
     ],
     "DEFAULT_THROTTLE_RATES": {"anon": "60/min", "user": "120/min"},
 }
+# Private uploads (ticket attachments). Never exposed through a URL directly.
+MEDIA_ROOT = BASE_DIR / "private_media"

@@ -60,7 +60,7 @@ const LOGO_DEFAULTS = {
   "TEDx Dharohar": { logo: "/images/tedx-logo.png", avatarFit: "contain" },
   RAID: { logo: "/images/raid-logo.jpg", avatarFit: "cover" },
   "DevlUp Labs": { logo: "/images/devlup-logo.png", avatarFit: "cover" },
-  "SWC Dharohar": { logo: "/images/swc-logo.jpg", avatarFit: "contain" },
+  "SWC Dharohar": { logo: "/images/swc-logo.jpg", avatarFit: "cover" },
   "Robotics Society": { logo: "/images/robotics-logo.png", avatarFit: "contain"}
 };
 

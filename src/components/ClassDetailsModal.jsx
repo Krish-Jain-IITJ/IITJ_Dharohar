@@ -3,7 +3,7 @@ import { MdClose, MdPublic, MdArrowOutward, MdArrowUpward } from "react-icons/md
 import { buildFallbackUpdates } from "../data/classes";
 import "./classDetailsModal.css";
 import ClubChat from "./ClubChat";
-
+import FeedbackPanel from "./FeedbackPanel";
 // Put each society's website here (leave out a class to hide its link)
 const WEBSITES = {
   "Robotics Society": "https://www.iitj.ac.in",
@@ -94,22 +94,30 @@ function ClassDetailsModal({ classItem, onClose }) {
                   Latest updates
                 </button>
                 {slug && (
-                  <button
+                  <><button
                     type="button"
                     className={tab === "chat" ? "is-on" : ""}
                     onClick={() => setTab("chat")}
                   >
                     Community chat
-                  </button>
+                  </button><button
+                    type="button"
+                    className={tab === "feedback" ? "is-on" : ""}
+                    onClick={() => setTab("feedback")}
+                  >
+                      Feedback
+                    </button></>
                 )}
               </div>
               {tab === "updates" && <span className="fc-badge">{updates.length} NEW</span>}
             </div>
 
             {tab === "chat" && slug ? (
-              <ClubChat slug={slug} />
-            ) : (
-              <>
+  <ClubChat slug={slug} />
+) : tab === "feedback" && slug ? (
+  <FeedbackPanel slug={slug} />
+) : (
+  <>
                 <ul className="fc-updates__list">
                   {updates.map((u, i) => (
                     <li
