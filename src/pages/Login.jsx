@@ -28,6 +28,13 @@ export default function Login() {
     } catch {
       // Demo sign-in also works when browser storage is disabled.
     }
+    try {
+      sessionStorage.setItem("dharohar.showWelcome","1");
+    }
+    catch{
+        
+    }
+    
     navigate("/classes");
   }
 

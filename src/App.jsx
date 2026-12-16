@@ -7,10 +7,26 @@ import ClassModal from "./components/ClassModal";
 import ClassDetailsModal from "./components/ClassDetailsModal";
 import ConfirmDialog from "./components/ConfirmDialog";
 import { buildFallbackUpdates, loadClasses, saveClasses } from "./data/classes";
-
+import MainUpdates from "./components/MainUpdates";
 function Dashboard() {
   const [classList, setClassList] = useState(() => loadClasses());
+  const [showWelcome, setShowWelcome] = useState(() => {
+    try {
+      return sessionStorage.getItem("dharohar.showWelcome") === "1";
+    }
+    catch {
+      return false;
+    }
+  })
+  const closeWelcome = useCallback(() => {
+    try {
+      sessionStorage.removeItem("dharohar.showWelcome");
+    }
+    catch {
 
+    }
+     setShowWelcome(false);
+  }, []);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [editingClass, setEditingClass] = useState(null);
   const [selectedClass, setSelectedClass] = useState(null);
@@ -147,7 +163,7 @@ function Dashboard() {
           />
         </main>
       </div>
-
+      {showWelcome && <MainUpdates onClose={closeWelcome} />}
       {isCreateModalOpen && (
         <ClassModal
           mode="create"

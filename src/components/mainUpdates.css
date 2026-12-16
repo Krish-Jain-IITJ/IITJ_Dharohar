@@ -1,0 +1,91 @@
+/* Welcome flashcard: gold card, gold grid panel, IITJ Dharohar logo blended in */
+.mu-backdrop {
+  position: fixed; inset: 0; z-index: 70; padding: 16px;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex; align-items: center; justify-content: center;
+}
+
+.mu-card {
+  width: 100%; max-width: 1100px; max-height: calc(100vh - 32px);
+  display: flex; flex-direction: column; gap: 14px;
+  padding: 20px 24px 22px; border-radius: 20px; overflow: hidden;
+  color: #2b1b00;
+  background-color: #b8860b;                                   /* fallback if the image fails */
+  background-image:
+    radial-gradient(ellipse at top left, rgba(60, 35, 0, 0.45) 0%, transparent 45%),
+    radial-gradient(ellipse at bottom right, rgba(60, 35, 0, 0.45) 0%, transparent 45%),
+    url("/images/fc-card-gold-bg.jpg");
+  background-size: 100% 100%, 100% 100%, cover;
+  background-position: 0 0, 0 0, center;
+  background-repeat: no-repeat;
+  border: 1px solid rgba(255, 233, 160, 0.55);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+
+.mu-top { display: flex; justify-content: space-between; align-items: center; }
+.mu-title { margin: 0; font-size: 24px; font-weight: 800; color: #2b1b00; text-shadow: 0 1px 0 rgba(255, 240, 190, 0.6); }
+.mu-close {
+  width: 40px; height: 40px; border-radius: 10px; cursor: pointer;
+  display: grid; place-items: center; color: #2b1b00;
+  background: rgba(255, 244, 204, 0.55); border: 2px solid #5a3c00;
+}
+.mu-close:hover { background: rgba(255, 244, 204, 0.9); }
+
+/* the grid panel, same idea as .fc-updates */
+.mu-panel {
+  position: relative; isolation: isolate;
+  display: flex; flex-direction: column; min-height: 0; flex: 1;
+  padding: 16px; border-radius: 16px;
+  background-color: #d9a520;
+  background-image:
+    linear-gradient(rgba(255, 246, 210, 0.38), rgba(255, 246, 210, 0.38)),
+    url("/images/grid-gold-bg.jpg");
+  background-size: cover; background-position: center;
+  border: 1px solid rgba(90, 60, 0, 0.45);
+}
+
+/* IITJ Dharohar logo: dark-on-white, so 'multiply' drops the white and keeps the tree */
+.mu-panel::before {
+  content: "";
+  position: absolute; inset: 0; z-index: 0; pointer-events: none; border-radius: inherit;
+  background: url("/images/iitj-dharohar-logo-v2.jpg") center / auto 80% no-repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.32;
+}
+.mu-panel > * { position: relative; z-index: 1; }
+
+.mu-panel__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.mu-panel__head h3 { margin: 0; font-size: 18px; color: #2b1b00; }
+.mu-badge {
+  font-size: 11px; font-weight: 800; letter-spacing: 0.6px; padding: 5px 10px; border-radius: 6px;
+  color: #ffe9a8; background: #2b1b00; border: 1px solid #5a3c00;
+}
+
+.mu-list {
+  list-style: none; margin: 12px 0 0; padding: 0 4px 0 0;
+  overflow-y: auto; min-height: 0; max-height: min(58vh, 560px);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.mu-item {
+  padding: 10px 14px; border-radius: 10px; border-left: 3px solid transparent;
+  background: rgba(255, 248, 220, 0.5); transition: background 0.15s;
+}
+.mu-item--active { background: rgba(255, 252, 235, 0.88); border-left-color: #7a4b00; }
+.mu-item__row { display: flex; justify-content: space-between; gap: 12px; }
+.mu-item__tag { font-size: 11px; font-weight: 800; letter-spacing: 1px; color: #7a4b00; }
+.mu-item__time { font-size: 12px; color: #4a3200; }
+.mu-item__title { margin: 3px 0; font-size: 16px; font-weight: 700; color: #2b1b00; }
+.mu-item__text { margin: 0; font-size: 13px; line-height: 18px; color: #3d2a05; }
+
+.mu-foot { display: flex; justify-content: flex-end; }
+.mu-go {
+  display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+  padding: 10px 18px; border-radius: 10px; font-size: 14px; font-weight: 700; font-family: inherit;
+  color: #ffe9a8; background: #2b1b00; border: 1px solid #5a3c00;
+}
+.mu-go:hover { background: #3d2a05; }
+
+@media (max-width: 720px) {
+  .mu-card { padding: 14px; }
+  .mu-title { font-size: 19px; }
+}
