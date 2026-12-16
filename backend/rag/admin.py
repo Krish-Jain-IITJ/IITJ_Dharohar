@@ -4,14 +4,14 @@ from .models import ClubMailRule, EmailLog, MailState, Update
 
 @admin.register(Update)
 class UpdateAdmin(admin.ModelAdmin):
-    list_display = ("title", "club", "status", "audience", "category", "created_at")
+    list_display = ("title", "club", "status", "audience", "category", "source_date", "created_at")
     list_filter = ("club", "status", "audience", "category")
     search_fields = ("title", "summary")
 
 
 @admin.register(ClubMailRule)
 class ClubMailRuleAdmin(admin.ModelAdmin):
-    list_display = ("club", "enabled", "default_audience", "min_importance")
+    list_display = ("club", "enabled", "auto_publish", "default_audience", "min_importance")
 
 
 @admin.register(MailState)

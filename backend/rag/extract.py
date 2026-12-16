@@ -1,3 +1,4 @@
+"""Turns an email (already approved by filters.py) into clean text. Pure functions."""
 import io
 import os
 import re

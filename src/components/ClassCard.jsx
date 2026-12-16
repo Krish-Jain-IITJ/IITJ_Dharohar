@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { MdMoreVert, MdOutlineOpenInNew } from "react-icons/md";
 import { buildFallbackUpdates, getBannerStyle } from "../data/classes";
+import useClubUpdates from "./useClubUpdates"; 
 
 const MENU_ITEMS = [
   { id: "move", label: "Move" },
@@ -31,10 +32,12 @@ function ClassCard({
   const showAvatarImage = hasAvatarPath && !avatarError;
   const initial = (classItem.title || "?").trim().charAt(0).toUpperCase();
 
+  const live = useClubUpdates(classItem.title);
   const updates =
-    Array.isArray(classItem.updates) && classItem.updates.length > 0
+    live ||
+    (Array.isArray(classItem.updates) && classItem.updates.length > 0
       ? classItem.updates
-      : buildFallbackUpdates(classItem.title);
+      : buildFallbackUpdates(classItem.title));
 
   const canRoll = updates.length > 1;
   const rollingItems = canRoll ? [...updates, ...updates] : updates;

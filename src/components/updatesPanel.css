@@ -1,0 +1,32 @@
+.fc-upd-bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+.fc-upd-bar button {
+  background: transparent; color: #cfe6ff; cursor: pointer; font: inherit; font-size: 12px;
+  border: 1px solid rgba(160, 210, 255, 0.35); border-radius: 8px; padding: 5px 10px;
+}
+.fc-upd-bar button.is-on { background: rgba(76, 194, 255, 0.28); color: #fff; border-color: #4cc2ff; }
+.fc-upd-bar .fc-upd-add { margin-left: auto; background: #2f7bff; border-color: #2f7bff; color: #fff; font-weight: 600; }
+
+.fc-upd-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 6px 0 0; font-size: 12px; color: #9fd4ff; }
+.fc-upd-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.fc-upd-actions button {
+  cursor: pointer; font: inherit; font-size: 12px; padding: 3px 10px; border-radius: 6px;
+  border: 1px solid rgba(160, 210, 255, 0.4); background: transparent; color: #cfe6ff;
+}
+.fc-upd-actions button:hover { background: rgba(160, 210, 255, 0.15); }
+.fc-upd-error { margin: 6px 0; color: #ffb4ab; font-size: 13px; }
+.fc-upd-hint { margin: 0; font-size: 12px; color: #b9d8f5; }
+
+.fc-upd-form { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; color: #e6f1ff; font-size: 14px; }
+.fc-upd-form h4 { margin: 0; }
+.fc-upd-form label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #b9d8f5; flex: 1; min-width: 140px; }
+.fc-upd-form input:not([type="checkbox"]), .fc-upd-form select, .fc-upd-form textarea {
+  padding: 7px 9px; border-radius: 8px; border: 1px solid rgba(160, 210, 255, 0.3);
+  background: rgba(255, 255, 255, 0.08); color: #fff; font: inherit; outline: none;
+}
+.fc-upd-form select option { color: #000; }
+.fc-upd-form textarea { resize: vertical; }
+.fc-upd-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.fc-upd-check { flex-direction: row !important; align-items: center; gap: 6px !important; }
+.fc-upd-btn { padding: 7px 16px; border-radius: 8px; border: none; cursor: pointer; background: #2f7bff; color: #fff; font-weight: 600; }
+.fc-upd-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.fc-upd-btn--ghost { background: transparent; color: #cfe6ff; border: 1px solid rgba(160, 210, 255, 0.4); }

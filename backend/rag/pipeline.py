@@ -15,6 +15,7 @@ from .redact import redact
 LOCK_PATH = settings.BASE_DIR / ".mail_sync.lock"
 MAX_LLM_CHARS = 9000        # keeps one request small enough for free-tier token limits
 MAX_AGE_DAYS = 365
+EXPIRED_GRACE_DAYS = 30        # an event/deadline up to a month old still belongs in "last month"
 IST = timezone(timedelta(hours=5, minutes=30))
 
 
@@ -59,6 +60,16 @@ def _too_old(headers, now):
         return False
 
 
+def _sent_at(msg, now):
+    try:
+        sent = parsedate_to_datetime(str(msg.get("Date", "")))
+        if sent.tzinfo is None:
+            sent = sent.replace(tzinfo=timezone.utc)
+        return min(sent, now)                  # never in the future
+    except (TypeError, ValueError):
+        return now
+
+
 def _ingest(msg, uid, uidv, club_slugs, rules, summarizer, now):
     """Returns the number of drafts created. May raise QuotaExceeded."""
     message_id = str(msg.get("Message-ID") or "").strip()[:255] or f"uid-{uidv}-{uid}"
@@ -75,10 +86,11 @@ def _ingest(msg, uid, uidv, club_slugs, rules, summarizer, now):
         return 0
 
     dates = [d for d in (result["event_at"], result["deadline_at"]) if d]
-    if dates and max(dates) + timedelta(days=1) < now:
+    if dates and max(dates) + timedelta(days=EXPIRED_GRACE_DAYS) < now:
         _log(uidv, uid, "skipped", "already expired", message_id)
         return 0
 
+    sent_at = _sent_at(msg, now)
     made = []
     for slug in club_slugs:
         rule = ClubMailRule.objects.select_related("club").get(club__slug=slug)
@@ -91,7 +103,9 @@ def _ingest(msg, uid, uidv, club_slugs, rules, summarizer, now):
                     title=result["title"],
                     summary=result["summary"],
                     category=result["category"],
-                    status="draft",
+                    status="published" if rule.auto_publish else "draft",
+                    published_at=sent_at if rule.auto_publish else None,
+                    source_date=sent_at,
                     audience=rule.default_audience,
                     event_at=result["event_at"],
                     deadline_at=result["deadline_at"],

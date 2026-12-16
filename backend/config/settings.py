@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     "clubs",
     "chat",
     "tickets",
+    "rag",
 ]
 
 MIDDLEWARE = [

@@ -4,6 +4,8 @@ import { buildFallbackUpdates } from "../data/classes";
 import "./classDetailsModal.css";
 import ClubChat from "./ClubChat";
 import FeedbackPanel from "./FeedbackPanel";
+import { SLUGS } from "../data/clubSlugs";
+import UpdatesPanel from "./UpdatesPanel";
 // Put each society's website here (leave out a class to hide its link)
 const WEBSITES = {
   "Robotics Society": "https://www.iitj.ac.in",
@@ -16,23 +18,23 @@ const WEBSITES = {
   "DevlUp Labs": "https://www.iitj.ac.in"
 };
 
-const SLUGS = {
-  "Robotics Society": "robotics",
-  "Ignus Dharohar": "ignus",
-  "Prometeo Dharohar": "prometeo",
-  "TEDx Dharohar": "tedx",
-  RAID: "raid",
-  "DevlUp Labs": "devlup",
-  "SWC Dharohar": "swc",
-  Gymkhana: "gymkhana"
-};
+// const SLUGS = {
+//   "Robotics Society": "robotics",
+//   "Ignus Dharohar": "ignus",
+//   "Prometeo Dharohar": "prometeo",
+//   "TEDx Dharohar": "tedx",
+//   RAID: "raid",
+//   "DevlUp Labs": "devlup",
+//   "SWC Dharohar": "swc",
+//   Gymkhana: "gymkhana"
+// };
 
 function ClassDetailsModal({ classItem, onClose }) {
   const [logoError, setLogoError] = useState(false);
   const [question, setQuestion] = useState("");
   const [activeId, setActiveId] = useState(null);
   const [tab, setTab] = useState("updates");
-
+  const [newCount, setNewCount] = useState(null);
   const slug = SLUGS[classItem.title];
   const logoSrc = (classItem.logo || classItem.avatar || "").trim();
   const showLogo = Boolean(logoSrc) && !logoError;
@@ -109,7 +111,9 @@ function ClassDetailsModal({ classItem, onClose }) {
                     </button></>
                 )}
               </div>
-              {tab === "updates" && <span className="fc-badge">{updates.length} NEW</span>}
+             {tab === "updates" && (newCount ?? updates.length) > 0 && (
+  <span className="fc-badge">{newCount ?? updates.length} NEW</span>
+)}
             </div>
 
             {tab === "chat" && slug ? (
@@ -118,32 +122,34 @@ function ClassDetailsModal({ classItem, onClose }) {
   <FeedbackPanel slug={slug} />
 ) : (
   <>
-                <ul className="fc-updates__list">
-                  {updates.map((u, i) => (
-                    <li
-                      key={u.id}
-                      className={`fc-item ${
-                        (activeId ?? updates[0].id) === u.id ? "fc-item--active" : ""
-                      }`}
-                      onMouseEnter={() => setActiveId(u.id)}
-                    >
-                      <div className="fc-item__row">
-                        <span className="fc-item__tag">
-                          {u.category || ["WHAT'S NEW", "COMMUNITY", "GET STARTED"][i % 3]}
-                        </span>
-                        <span className="fc-item__time">{u.time}</span>
-                      </div>
-                      {u.title ? (
-                        <>
-                          <h4 className="fc-item__title">{u.title}</h4>
-                          <p className="fc-item__text">{u.text}</p>
-                        </>
-                      ) : (
-                        <h4 className="fc-item__title">{u.text}</h4>
-                      )}
-                    </li>
-                  ))}
-                </ul>
+                {slug ? (
+  <UpdatesPanel slug={slug} fallback={updates} onNewCount={setNewCount} />
+) : (
+  <ul className="fc-updates__list">
+    {updates.map((u, i) => (
+      <li
+        key={u.id}
+        className={`fc-item ${(activeId ?? updates[0].id) === u.id ? "fc-item--active" : ""}`}
+        onMouseEnter={() => setActiveId(u.id)}
+      >
+        <div className="fc-item__row">
+          <span className="fc-item__tag">
+            {u.category || ["WHAT'S NEW", "COMMUNITY", "GET STARTED"][i % 3]}
+          </span>
+          <span className="fc-item__time">{u.time}</span>
+        </div>
+        {u.title ? (
+          <>
+            <h4 className="fc-item__title">{u.title}</h4>
+            <p className="fc-item__text">{u.text}</p>
+          </>
+        ) : (
+          <h4 className="fc-item__title">{u.text}</h4>
+        )}
+      </li>
+    ))}
+  </ul>
+)}
 
                 <form className="fc-ask" onSubmit={handleAsk}>
                   <input
