@@ -1,10 +1,23 @@
+# dependencies and builds
 node_modules/
 dist/
-.DS_Store
 *.zip
+.DS_Store
+vite.config.js.timestamp-*.mjs
 
+# python
 backend/.venv/
-backend/.env
-backend/db.sqlite3
 __pycache__/
 *.pyc
+
+# secrets and local data: never commit these
+backend/.env
+backend/env.txt
+backend/gitignore.txt
+backend/db.sqlite3
+backend/private_media/
+backend/media_test/
+backend/.mail_sync.lock
+
+# personal documents that ended up in the assets folder
+public/images/FeesPaymentAcknowledgement*.pdf

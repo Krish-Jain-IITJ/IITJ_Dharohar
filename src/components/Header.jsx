@@ -1,6 +1,6 @@
-import { MdAdd, MdApps } from "react-icons/md";
+import { MdTravelExplore } from "react-icons/md";
 
-function Header({ onOpenCreateModal }) {
+function Header({ onOpenFoundX }) {
   return (
     <header className="header">
       <div className="header__left">
@@ -21,21 +21,13 @@ function Header({ onOpenCreateModal }) {
       <div className="header__right">
         <button
           type="button"
-          className="icon-btn"
-          onClick={onOpenCreateModal}
-          aria-label="Create a Class"
-          title="Create a Class"
+          className="header__foundx"
+          onClick={onOpenFoundX}
+          aria-label="Open FoundX, the lost and found board"
+          title="FoundX: lost and found"
         >
-          <MdAdd size={24} />
-        </button>
-
-        <button
-          type="button"
-          className="icon-btn"
-          aria-label="Applications"
-          title="Applications"
-        >
-          <MdApps size={24} />
+          <MdTravelExplore size={22} />
+          <span>FoundX</span>
         </button>
 
         <button

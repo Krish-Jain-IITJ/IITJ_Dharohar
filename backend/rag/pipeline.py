@@ -7,6 +7,8 @@ from django.conf import settings
 from django.db import IntegrityError, transaction
 from django.utils import timezone as dj_timezone
 
+from foundx import ingest as foundx_ingest
+
 from . import extract, filters, mailbox, summarize
 from .locking import sync_lock
 from .models import ClubMailRule, EmailLog, MailState, Update
@@ -145,6 +147,26 @@ def process(conn, uids, uidv, rules, *, max_summaries, dry_run, retry_failed,
             if not dry_run:
                 _log(uidv, uid, "failed", "message vanished")
             stats.failed += 1
+            stats.last_uid = uid
+            continue
+
+        if foundx_ingest.accepts(headers):            # the lost-and-found mailbox -> FoundX, no Groq call
+            if dry_run:
+                out(f"uid {uid}: WOULD INGEST for FoundX - {str(headers.get('Subject') or '')[:80]}")
+                stats.ingested += 1
+            else:
+                try:
+                    full = mailbox.fetch_full(conn, uid)
+                    if full is None:
+                        raise RuntimeError("message vanished")
+                    message_id, made = foundx_ingest.ingest(full, uid, uidv, now)
+                    _log(uidv, uid, "ingested" if made else "skipped",
+                         "" if made else "duplicate", message_id, "foundx")
+                    stats.ingested += 1 if made else 0
+                    stats.skipped += 0 if made else 1
+                except Exception as exc:
+                    _log(uidv, uid, "failed", exc.__class__.__name__)
+                    stats.failed += 1
             stats.last_uid = uid
             continue
 

@@ -22,6 +22,6 @@ urlpatterns = [
     path("api/", include("chat.urls")),
     path("api/", include("tickets.urls")),
     path("api/", include("rag.urls")),
-    
+    path("api/", include("foundx.urls")),
 
 ]

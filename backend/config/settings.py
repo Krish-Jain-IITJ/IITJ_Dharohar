@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     "chat",
     "tickets",
     "rag",
+    "foundx",
 ]
 
 MIDDLEWARE = [

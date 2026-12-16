@@ -8,6 +8,7 @@ import ClassDetailsModal from "./components/ClassDetailsModal";
 import ConfirmDialog from "./components/ConfirmDialog";
 import { buildFallbackUpdates, loadClasses, saveClasses } from "./data/classes";
 import MainUpdates from "./components/MainUpdates";
+import FoundX from "./components/FoundX";
 function Dashboard() {
   const [classList, setClassList] = useState(() => loadClasses());
   const [showWelcome, setShowWelcome] = useState(() => {
@@ -28,6 +29,7 @@ function Dashboard() {
      setShowWelcome(false);
   }, []);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [foundOpen, setFoundOpen] = useState(false);
   const [editingClass, setEditingClass] = useState(null);
   const [selectedClass, setSelectedClass] = useState(null);
   const [unenrollTarget, setUnenrollTarget] = useState(null);
@@ -149,7 +151,7 @@ function Dashboard() {
 
   return (
     <div className="app-shell">
-      <Header onOpenCreateModal={() => setIsCreateModalOpen(true)} />
+     <Header onOpenFoundX={() => setFoundOpen(true)} />
 
       <div className="app-body">
         <main className="main-content">
@@ -164,6 +166,7 @@ function Dashboard() {
         </main>
       </div>
       {showWelcome && <MainUpdates onClose={closeWelcome} />}
+      {foundOpen && <FoundX onClose={() => setFoundOpen(false)} />}
       {isCreateModalOpen && (
         <ClassModal
           mode="create"
